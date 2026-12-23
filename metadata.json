@@ -1,0 +1,6 @@
+{
+  "name": "DZD — Personal Finance Command Center",
+  "description": "Personal finance command center for tracking daily expenses, income, budgets, savings goals, and analytics in Algerian Dinar (DZD).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

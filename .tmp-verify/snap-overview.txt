@@ -1,0 +1,174 @@
+### Page
+- Page URL: http://localhost:3000/
+- Page Title: DZD — Personal Finance Command Center
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - complementary [ref=e4]:
+      - button "DZD Finance" [ref=e6]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: DZD
+          - generic [ref=e12]: Finance
+      - navigation "Main navigation" [ref=e13]:
+        - generic [ref=e14]:
+          - button "Overview" [ref=e15]
+          - button "Transactions" [ref=e24]
+          - button "Bills & Slef" [ref=e30]
+          - button "Analytics" [ref=e37]
+        - generic [ref=e43]:
+          - button "Budgets" [ref=e44]
+          - button "Savings Goals" [ref=e51]
+          - button "AI Helper" [ref=e57]
+          - button "Settings" [ref=e62]
+      - generic [ref=e68]:
+        - generic [ref=e69]:
+          - generic [ref=e70]: Currency
+          - generic [ref=e71]: DZD
+        - button "Local Device Only" [ref=e72]
+    - generic [ref=e78]:
+      - banner [ref=e79]:
+        - generic [ref=e81]:
+          - heading "Overview" [level=1] [ref=e82]
+          - generic [ref=e84]: Tue, Dec 22, 2026
+        - generic [ref=e85]:
+          - group "Language" [ref=e86]:
+            - button "EN" [ref=e87] [cursor=pointer]
+            - button "FR" [ref=e88] [cursor=pointer]
+            - button "AR" [ref=e89] [cursor=pointer]
+          - button "Hide Balances" [ref=e90] [cursor=pointer]
+          - button "Add Transaction" [ref=e97] [cursor=pointer]
+      - main [ref=e100]:
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - heading "Financial Overview" [level=2] [ref=e105]
+              - paragraph [ref=e106]:
+                - text: Showing net position and cash flow for This Month·
+                - generic [ref=e107]: 0 entries
+            - generic [ref=e108]:
+              - group "Overview timeframe mode" [ref=e109]:
+                - button "Monthly" [ref=e110] [cursor=pointer]
+                - button "Weekly" [ref=e111] [cursor=pointer]
+              - generic [ref=e112]: Filter date range
+              - combobox "Filter date range" [ref=e113]:
+                - option "This Month" [selected]
+                - option "Last 7 Days"
+                - option "Last 30 Days"
+                - option "Last Month"
+                - option "Last 90 Days"
+                - option "All Time"
+          - region "Start with your actual monthly pay" [ref=e114]:
+            - generic [ref=e115]:
+              - paragraph [ref=e116]: Available
+              - heading "Start with your actual monthly pay" [level=3] [ref=e117]
+              - paragraph [ref=e118]: Everything starts at 0 DZD so your numbers stay yours. Enter your real monthly pay to log it and auto-split your budgets.
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - generic [ref=e121]: Monthly Pay (DZD)
+                - textbox "Monthly Pay (DZD)" [ref=e122]:
+                  - /placeholder: "0"
+                  - text: "0"
+                - generic: DZD
+              - button "Save Pay & Split Budgets" [ref=e123] [cursor=pointer]
+              - button "Customize in Budgets" [ref=e124] [cursor=pointer]
+          - region "Key financial metrics" [ref=e125]:
+            - generic [ref=e126]:
+              - generic [ref=e127]:
+                - generic [ref=e128]:
+                  - generic [ref=e129]: Total Balance
+                  - generic [ref=e130]: Available
+                - generic [ref=e131]:
+                  - paragraph [ref=e132]: 0 DZD
+                  - paragraph [ref=e133]: Your total money right now
+              - generic [ref=e134]:
+                - generic [ref=e135]:
+                  - generic [ref=e136]: Monthly Income
+                  - generic [ref=e137]:
+                    - paragraph [ref=e138]: 0 DZD
+                    - paragraph [ref=e139]: Inflows · This Month
+                - generic [ref=e140]:
+                  - generic [ref=e141]: Monthly Expenses
+                  - generic [ref=e142]:
+                    - paragraph [ref=e143]: 0 DZD
+                    - paragraph [ref=e144]: Outflows · This Month
+                - generic [ref=e145]:
+                  - generic [ref=e146]: Net Savings
+                  - generic [ref=e147]:
+                    - paragraph [ref=e148]: 0 DZD
+                    - paragraph [ref=e149]: Income minus expenses
+                - generic [ref=e150]:
+                  - generic [ref=e151]:
+                    - generic [ref=e152]: Savings Rate
+                    - generic [ref=e153]: Target 20%
+                  - paragraph [ref=e155]: 0%
+          - generic [ref=e157]:
+            - generic [ref=e158]:
+              - generic [ref=e159]:
+                - generic [ref=e160]:
+                  - heading "Spending Overview" [level=3] [ref=e161]
+                  - paragraph [ref=e162]: Daily outflows over the last 14 days
+                - button "Deep Analytics" [ref=e163]
+              - generic [ref=e168]:
+                - heading "No recent daily expenses" [level=3] [ref=e173]
+                - paragraph [ref=e174]: Log an expense to visualize your daily spending curve.
+                - button "Add Transaction" [ref=e175] [cursor=pointer]
+            - generic [ref=e176]:
+              - generic [ref=e177]:
+                - generic [ref=e178]:
+                  - heading "Income vs Expenses" [level=3] [ref=e179]
+                  - paragraph [ref=e180]: 6-month cash flow comparison
+                - generic [ref=e181]:
+                  - generic [ref=e182]: Income
+                  - generic [ref=e184]: Expenses
+              - application [ref=e189]:
+                - generic [ref=e193]:
+                  - generic [ref=e194]:
+                    - generic [ref=e195]: Jul
+                    - generic [ref=e197]: Aug
+                    - generic [ref=e199]: Sep
+                    - generic [ref=e201]: Oct
+                    - generic [ref=e203]: Nov
+                    - generic [ref=e205]: Dec
+                  - generic [ref=e207]:
+                    - generic [ref=e208]: "0"
+                    - generic [ref=e210]: 3K
+                    - generic [ref=e212]: 5K
+                    - generic [ref=e214]: 8K
+                    - generic [ref=e216]: 10K
+          - generic [ref=e218]:
+            - generic [ref=e219]:
+              - generic [ref=e220]:
+                - generic [ref=e221]:
+                  - heading "Recent Transactions" [level=3] [ref=e222]
+                  - paragraph [ref=e223]: Latest recorded inflows and outflows
+                - button "View All" [ref=e224]
+              - generic [ref=e228]:
+                - heading "No transactions yet" [level=3] [ref=e231]
+                - paragraph [ref=e232]: Add your first income or expense in DZD to start tracking your cash flow.
+                - button "Add Transaction" [ref=e233] [cursor=pointer]
+            - generic [ref=e234]:
+              - generic [ref=e235]:
+                - generic [ref=e236]:
+                  - heading "Spending Breakdown" [level=3] [ref=e237]
+                  - paragraph [ref=e238]: Expense share by category · This Month
+                - button "Breakdown" [ref=e239]
+              - generic [ref=e243]:
+                - heading "No expenses in period" [level=3] [ref=e248]
+                - paragraph [ref=e249]: Log an expense to visualize category shares.
+                - button "Add Transaction" [ref=e250] [cursor=pointer]
+          - generic [ref=e251]:
+            - generic [ref=e252]:
+              - generic [ref=e253]:
+                - generic [ref=e254]:
+                  - heading "Monthly Budget Progress" [level=3] [ref=e255]
+                  - paragraph [ref=e256]: Active spending caps for 2026-12
+                - button "Allocate Pay" [ref=e257]
+              - paragraph [ref=e261]: No monthly budgets set for this month. Create a limit or auto-split your pay in Budgets.
+            - generic [ref=e262]:
+              - generic [ref=e263]:
+                - heading "Financial Insights" [level=3] [ref=e264]
+                - paragraph [ref=e265]: Calculated directly from your DZD ledger
+              - paragraph [ref=e266]: Add transactions or budgets to generate financial insights.
+  - generic [aria-hidden] [ref=e267]: "0"
+```
