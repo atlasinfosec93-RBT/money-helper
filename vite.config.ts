@@ -9,6 +9,7 @@ const rootDir = import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.ur
 
 export default defineConfig(() => {
   return {
+    base: process.env.NODE_ENV === 'production' ? '/money-helper/' : '/',
     plugins: [
       react(),
       tailwindcss(),
