@@ -36,7 +36,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-[3px] animate-backdrop-enter"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-black/60 backdrop-blur-[5px] animate-backdrop-enter"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -45,9 +45,13 @@ export function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[var(--shadow-lg)] overflow-hidden animate-modal-enter`}
+        className={`w-full ${maxWidthClass} rounded-t-[26px] sm:rounded-[var(--radius-lg)] border-t border-x sm:border border-[var(--border-strong)] bg-[var(--surface)] shadow-[var(--shadow-lg)] overflow-hidden animate-sheet-enter sm:animate-modal-enter`}
       >
-        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[var(--border)]">
+        {/* Mobile Sheet Grab Handle */}
+        <div className="sm:hidden pt-2.5 pb-1 flex justify-center" aria-hidden="true">
+          <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
+        </div>
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b border-[var(--border)]">
           <div className="min-w-0">
             <h2
               id={titleId}
@@ -65,12 +69,14 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 -me-1 rounded-[var(--radius-sm)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="p-2 -me-2 -mt-0.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="px-5 sm:px-6 py-5 max-h-[82dvh] overflow-y-auto">{children}</div>
+        <div className="px-5 sm:px-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5 max-h-[82dvh] overflow-y-auto">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -193,7 +199,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
 
   return (
     <div
-      className="fixed bottom-20 lg:bottom-5 end-4 z-[45] flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"
+      className="fixed bottom-[88px] lg:bottom-5 end-4 z-[45] flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"
       aria-live="polite"
     >
       {toasts.slice(-3).map((t) => {
@@ -213,7 +219,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
         return (
           <div
             key={t.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-md)] animate-toast-enter"
+            className="pointer-events-auto flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)]/94 backdrop-blur-lg px-4 py-3 shadow-[var(--shadow-md)] animate-toast-enter"
           >
             <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${iconColor}`} />
             <div className="flex-1 min-w-0">

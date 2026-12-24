@@ -415,7 +415,7 @@ export function generateFinancialInsights(
           lang === 'fr'
             ? `Bon taux d'épargne à ${summary.savingsRate}%`
             : lang === 'ar'
-              ? `نسبة ادخار قوية بلغت ${summary.savingsRate}%`
+              ? `نسبة ادخار قوية بلغت \u2066${summary.savingsRate}%\u2069`
               : `Strong savings rate at ${summary.savingsRate}%`,
         detail:
           lang === 'fr'
@@ -432,13 +432,13 @@ export function generateFinancialInsights(
           lang === 'fr'
             ? `Taux d'épargne à ${summary.savingsRate}%`
             : lang === 'ar'
-              ? `نسبة الادخار عند ${summary.savingsRate}%`
+              ? `نسبة الادخار عند \u2066${summary.savingsRate}%\u2069`
               : `Savings rate at ${summary.savingsRate}%`,
         detail:
           lang === 'fr'
             ? `Viser 20%+ d'épargne mensuelle renforce votre réserve en DZD.`
             : lang === 'ar'
-              ? `الادخار بنسبة 20%+ شهرياً يقوي احتياطيك بالدينار.`
+              ? `الادخار بنسبة \u206620%+\u2069 شهرياً يقوي احتياطيك بالدينار.`
               : `Aiming for 20%+ monthly retention strengthens your DZD reserve.`,
       });
     } else {
@@ -502,7 +502,7 @@ export function generateFinancialInsights(
         lang === 'fr'
           ? `${top.utilization}% utilisés, ${remainingFmt} restants.`
           : lang === 'ar'
-            ? `تم استخدام ${top.utilization}% والمتبقي ${remainingFmt}.`
+            ? `تم استخدام \u2066${top.utilization}%\u2069 والمتبقي ${remainingFmt}.`
             : `${top.utilization}% utilized with ${remainingFmt} remaining.`,
     });
   }
@@ -524,7 +524,7 @@ export function generateFinancialInsights(
         lang === 'fr'
           ? `Représente ${topCat.percentage}% des dépenses (${topAmountFmt}).`
           : lang === 'ar'
-            ? `يمثل ${topCat.percentage}% من مصاريف الفترة (${topAmountFmt}).`
+            ? `يمثل \u2066${topCat.percentage}%\u2069 من مصاريف الفترة (${topAmountFmt}).`
             : `Accounts for ${topCat.percentage}% of period expenses (${topAmountFmt}).`,
     });
   }
@@ -547,7 +547,7 @@ export function generateFinancialInsights(
           : lang === 'fr'
             ? `${closest.goal.name} financé à ${closest.percentage}%`
             : lang === 'ar'
-              ? `${closest.goal.name} مكتمل بنسبة ${closest.percentage}%`
+              ? `${closest.goal.name} مكتمل بنسبة \u2066${closest.percentage}%\u2069`
               : `${closest.goal.name} is ${closest.percentage}% funded`,
         detail: closest.isCompleted
           ? lang === 'fr'

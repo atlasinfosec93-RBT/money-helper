@@ -17,9 +17,10 @@ import {
   type TransactionType,
 } from '../../types/finance';
 import { filterAndSortTransactions } from '../../utils/calculations';
-import { formatDZD, formatDisplayDate } from '../../utils/formatters';
+import { formatDZD, formatDisplayDate, formatShortDate } from '../../utils/formatters';
 import { t, translateCategory } from '../../utils/i18n';
 import { ConfirmDialog, EmptyState } from '../ui/Primitives';
+import { CategoryIcon } from '../ui/CategoryIcon';
 
 interface TransactionsViewProps {
   transactions: Transaction[];
@@ -141,9 +142,9 @@ export function TransactionsView({
         <button
           type="button"
           onClick={onOpenAdd}
-          className="btn-primary self-start sm:self-auto"
+          className="btn-secondary self-start sm:self-auto"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-[var(--accent)]" />
           <span>{t(lang, 'newEntry')}</span>
         </button>
       </div>
@@ -252,9 +253,9 @@ export function TransactionsView({
 
         {/* Date Range & Filtered Totals */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-2">
-              <label htmlFor="tx-date-from" className="text-xs text-[var(--text-muted)]">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-end sm:items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
+              <label htmlFor="tx-date-from" className="text-[11px] sm:text-xs text-[var(--text-muted)]">
                 {t(lang, 'from')}
               </label>
               <input
@@ -266,11 +267,11 @@ export function TransactionsView({
                   setDateFrom(e.target.value);
                   setPage(1);
                 }}
-                className="input-field w-auto py-1 px-2.5 text-xs font-mono-num"
+                className="input-field w-full sm:w-auto py-1.5 sm:py-1 px-2.5 text-xs font-mono-num"
               />
             </div>
-            <div className="flex items-center gap-2">
-              <label htmlFor="tx-date-to" className="text-xs text-[var(--text-muted)]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
+              <label htmlFor="tx-date-to" className="text-[11px] sm:text-xs text-[var(--text-muted)]">
                 {t(lang, 'to')}
               </label>
               <input
@@ -282,7 +283,7 @@ export function TransactionsView({
                   setDateTo(e.target.value);
                   setPage(1);
                 }}
-                className="input-field w-auto py-1 px-2.5 text-xs font-mono-num"
+                className="input-field w-full sm:w-auto py-1.5 sm:py-1 px-2.5 text-xs font-mono-num"
               />
             </div>
 
@@ -290,7 +291,7 @@ export function TransactionsView({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="btn-ghost py-1 px-2 text-xs"
+                className="col-span-2 sm:col-span-1 justify-self-start btn-ghost py-1.5 px-2 text-xs"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>{t(lang, 'clearFilters')}</span>
@@ -370,21 +371,30 @@ export function TransactionsView({
                         className="hover:bg-[var(--surface-hover)] transition-colors"
                       >
                         <td className="py-3 px-5 max-w-xs">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium text-[var(--text-primary)] truncate">
-                              {tx.title}
-                            </span>
-                            {tx.isDemo && settings.showDemoBadge && (
-                              <span className="text-[11px] text-[var(--text-muted)] shrink-0">
-                                {t(lang, 'sample')}
-                              </span>
-                            )}
+                          <div className="flex items-center gap-3 min-w-0">
+                            <CategoryIcon
+                              category={tx.category}
+                              type={tx.type}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium text-[var(--text-primary)] truncate">
+                                  {tx.title}
+                                </span>
+                                {tx.isDemo && settings.showDemoBadge && (
+                                  <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                                    {t(lang, 'sample')}
+                                  </span>
+                                )}
+                              </div>
+                              {tx.description && (
+                                <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
+                                  {tx.description}
+                                </p>
+                              )}
+                            </div>
                           </div>
-                          {tx.description && (
-                            <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                              {tx.description}
-                            </p>
-                          )}
                         </td>
                         <td className="py-3 px-4 text-xs text-[var(--text-secondary)] whitespace-nowrap">
                           <span>{translateCategory(tx.category, lang)}</span>
@@ -411,7 +421,10 @@ export function TransactionsView({
                               : 'text-[var(--text-primary)]'
                           }`}
                         >
-                          <span dir={lang === 'ar' ? 'rtl' : 'ltr'} className="inline-block">
+                          <span
+                            dir={lang === 'ar' ? 'rtl' : 'ltr'}
+                            className="inline-block tabular-nums"
+                          >
                             {fmt(isIncome ? tx.amount : -tx.amount, true)}
                           </span>
                         </td>
@@ -449,18 +462,25 @@ export function TransactionsView({
                 return (
                   <li key={tx.id} className="p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-[var(--text-primary)] truncate">
-                          {tx.title}
-                        </p>
-                        <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                          {translateCategory(tx.category, lang)} ·{' '}
-                          {formatDisplayDate(tx.date, lang)}
-                        </p>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <CategoryIcon
+                          category={tx.category}
+                          type={tx.type}
+                          size="md"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-[var(--text-primary)] truncate">
+                            {tx.title}
+                          </p>
+                          <p className="text-xs text-[var(--text-muted)] mt-0.5 truncate">
+                            {translateCategory(tx.category, lang)} ·{' '}
+                            {formatShortDate(tx.date, lang)}
+                          </p>
+                        </div>
                       </div>
                       <span
                         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-                        className={`text-sm font-mono-num font-semibold whitespace-nowrap shrink-0 ${
+                        className={`text-sm font-mono-num font-semibold whitespace-nowrap shrink-0 tabular-nums ${
                           isIncome
                             ? 'text-[var(--positive)]'
                             : 'text-[var(--text-primary)]'
@@ -485,7 +505,7 @@ export function TransactionsView({
                           type="button"
                           onClick={() => onEdit(tx)}
                           aria-label={`${t(lang, 'edit')} ${tx.title}`}
-                          className="btn-secondary py-1 px-2.5 text-xs"
+                          className="btn-secondary min-h-[38px] py-1.5 px-3.5 text-xs"
                         >
                           {t(lang, 'edit')}
                         </button>
@@ -493,7 +513,7 @@ export function TransactionsView({
                           type="button"
                           onClick={() => setDeleteTarget(tx)}
                           aria-label={`${t(lang, 'delete')} ${tx.title}`}
-                          className="btn-secondary py-1 px-2.5 text-xs text-[var(--danger)]"
+                          className="btn-secondary min-h-[38px] py-1.5 px-3.5 text-xs text-[var(--danger)]"
                         >
                           {t(lang, 'delete')}
                         </button>

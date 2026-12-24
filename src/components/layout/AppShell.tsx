@@ -10,9 +10,12 @@ import {
   LayoutDashboard,
   Menu,
   MessageSquareText,
+  Moon,
   PiggyBank,
   Plus,
+  Search,
   Settings,
+  Sun,
   Target,
   X,
 } from 'lucide-react';
@@ -58,13 +61,8 @@ const PLANNING_NAV: NavItem[] = [
 
 const ALL_NAV_ITEMS: NavItem[] = [...PRIMARY_NAV, ...PLANNING_NAV];
 
-const MOBILE_TAB_ITEMS: NavItem[] = [
-  PRIMARY_NAV[0],
-  PRIMARY_NAV[1],
-  PRIMARY_NAV[2],
-  PLANNING_NAV[0],
-  PLANNING_NAV[2],
-];
+const MOBILE_DOCK_LEFT: NavItem[] = [PRIMARY_NAV[0], PRIMARY_NAV[1]];
+const MOBILE_DOCK_RIGHT: NavItem[] = [PRIMARY_NAV[2], PLANNING_NAV[0]];
 
 const LANGUAGES: Array<{ code: AppLanguage; label: string }> = [
   { code: 'en', label: 'EN' },
@@ -84,7 +82,10 @@ interface AppShellProps {
   onChangeLanguage: (lang: AppLanguage) => void;
   showBalances: boolean;
   onToggleBalances: () => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
   onOpenAddTransaction: () => void;
+  onOpenCommandPalette?: () => void;
   hasDemoData: boolean;
   showDemoBadge: boolean;
   cloudUser?: CloudUserSummary | null;
@@ -95,7 +96,7 @@ function BrandMark() {
   return (
     <span
       aria-hidden="true"
-      className="w-7 h-7 rounded-[var(--radius-sm)] bg-[var(--text-primary)] text-[var(--background)] flex items-center justify-center shrink-0"
+      className="w-7 h-7 rounded-[var(--radius-sm)] bg-[var(--text-primary)] text-[var(--background)] shadow-[var(--shadow-sm)] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
     >
       <svg
         width="16"
@@ -128,7 +129,10 @@ export function AppShell({
   onChangeLanguage,
   showBalances,
   onToggleBalances,
+  theme = 'dark',
+  onToggleTheme,
   onOpenAddTransaction,
+  onOpenCommandPalette,
   hasDemoData,
   showDemoBadge,
   cloudUser,
@@ -145,6 +149,10 @@ export function AppShell({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeSection]);
 
   const activeItem =
     ALL_NAV_ITEMS.find((item) => item.id === activeSection) ?? ALL_NAV_ITEMS[0];
@@ -182,10 +190,10 @@ export function AppShell({
             aria-current={isActive ? 'page' : undefined}
             className={`group relative w-full flex items-center justify-between gap-3 px-3 ${
               mobile ? 'py-3 text-sm' : 'py-2 text-[13px]'
-            } rounded-[var(--radius-md)] font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+            } rounded-[var(--radius-md)] font-medium transition-all duration-200 ease-[var(--ease-out-expo)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
               isActive
-                ? 'bg-[var(--surface-elevated)] text-[var(--text-primary)] font-semibold'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
+                ? 'bg-[var(--accent-soft)] text-[var(--text-primary)] font-semibold shadow-[inset_0_0_0_1px_var(--border-accent)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] hover:translate-x-0.5 rtl:hover:-translate-x-0.5'
             }`}
           >
             <span className="flex items-center gap-2.5 min-w-0">
@@ -198,12 +206,6 @@ export function AppShell({
               />
               <span className="truncate">{t(language, item.labelKey)}</span>
             </span>
-            {isActive && (
-              <span
-                aria-hidden="true"
-                className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
-              />
-            )}
           </button>
         );
       })}
@@ -213,12 +215,12 @@ export function AppShell({
   return (
     <div className="min-h-screen flex bg-[var(--background)] text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-[244px] lg:shrink-0 border-e border-[var(--border)] bg-[var(--surface-subtle)] sticky top-0 h-screen">
+      <aside className="hidden lg:flex lg:flex-col lg:w-[224px] xl:w-[244px] lg:shrink-0 border-e border-[var(--border)] bg-[var(--surface-subtle)] sticky top-0 h-screen">
         <div className="h-16 px-5 flex items-center border-b border-[var(--border)]">
           <button
             type="button"
             onClick={() => handleNavClick('overview')}
-            className="flex items-center gap-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[var(--radius-sm)] py-1"
+            className="group flex items-center gap-2.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[var(--radius-sm)] py-1"
           >
             <BrandMark />
             <span className="flex items-baseline gap-1.5 min-w-0">
@@ -232,7 +234,26 @@ export function AppShell({
           </button>
         </div>
 
-        <nav className="flex-1 px-3 py-5 space-y-6 overflow-y-auto" aria-label="Main navigation">
+        {onOpenCommandPalette && (
+          <div className="px-3 pt-4">
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              aria-label="Open quick command palette"
+              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]/70 hover:bg-[var(--surface)] hover:border-[var(--border-strong)] text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Search className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">
+                  {language === 'ar' ? 'بحث سريع...' : language === 'fr' ? 'Recherche...' : 'Quick find...'}
+                </span>
+              </span>
+              <kbd dir="ltr" className="kbd-cap shrink-0">⌘K</kbd>
+            </button>
+          </div>
+        )}
+
+        <nav className="flex-1 px-3 py-4 space-y-6 overflow-y-auto" aria-label="Main navigation">
           {renderNavList(PRIMARY_NAV)}
           <div className="pt-5 border-t border-[var(--border)]">
             {renderNavList(PLANNING_NAV)}
@@ -271,6 +292,33 @@ export function AppShell({
               {t(language, 'savedOnDevice')}
             </p>
           )}
+          <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-[10px] text-[var(--text-muted)]">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1">
+                <kbd dir="ltr" className="kbd-cap min-w-[1.1rem] h-[1.1rem] text-[9px]">N</kbd>
+                <span>{language === 'ar' ? 'جديد' : language === 'fr' ? 'Ajout' : 'New'}</span>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <kbd dir="ltr" className="kbd-cap min-w-[1.1rem] h-[1.1rem] text-[9px]">B</kbd>
+                <span>{language === 'ar' ? 'إخفاء' : language === 'fr' ? 'Masq.' : 'Mask'}</span>
+              </span>
+            </div>
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                className="p-1.5 rounded-[var(--radius-sm)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="w-3.5 h-3.5 text-[#DFC48F]" />
+                ) : (
+                  <Moon className="w-3.5 h-3.5" />
+                )}
+              </button>
+            )}
+          </div>
         </div>
       </aside>
 
@@ -286,7 +334,7 @@ export function AppShell({
             className="fixed inset-0 bg-black/55 backdrop-blur-[2px] animate-backdrop-enter"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-10 w-[280px] max-w-[84vw] bg-[var(--surface)] border-e border-[var(--border)] flex flex-col h-full shadow-[var(--shadow-lg)] animate-view-enter">
+          <div className="relative z-10 w-[280px] max-w-[84vw] bg-[var(--surface)] border-e border-[var(--border)] flex flex-col h-full shadow-[var(--shadow-lg)] animate-drawer-enter">
             <div className="h-14 px-5 flex items-center justify-between border-b border-[var(--border)]">
               <div className="flex items-center gap-2.5">
                 <BrandMark />
@@ -298,11 +346,30 @@ export function AppShell({
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label={t(language, 'closeMenu')}
-                className="p-2 rounded-[var(--radius-sm)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] min-w-[40px] min-h-[40px] flex items-center justify-center"
+                className="p-2 rounded-[var(--radius-sm)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+            {onOpenCommandPalette && (
+              <div className="px-3 pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenCommandPalette();
+                  }}
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 min-h-[44px] rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-subtle)] text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <Search className="w-4 h-4 shrink-0" />
+                    <span className="truncate">
+                      {language === 'ar' ? 'بحث سريع...' : language === 'fr' ? 'Recherche...' : 'Quick find...'}
+                    </span>
+                  </span>
+                </button>
+              </div>
+            )}
             <nav
               className="flex-1 px-3 py-4 space-y-5 overflow-y-auto"
               aria-label="Mobile navigation links"
@@ -331,26 +398,56 @@ export function AppShell({
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleBalances();
-                  setMobileMenuOpen(false);
-                }}
-                className="btn-secondary w-full min-h-[42px]"
-              >
-                {showBalances ? (
-                  <>
-                    <EyeOff className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                    <span>{t(language, 'hideBalances')}</span>
-                  </>
-                ) : (
-                  <>
-                    <Eye className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>{t(language, 'showBalances')}</span>
-                  </>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onToggleBalances();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="btn-secondary w-full min-h-[42px] px-2.5 text-xs"
+                >
+                  {showBalances ? (
+                    <>
+                      <EyeOff className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                      <span className="truncate">
+                        {language === 'ar' ? 'إخفاء' : language === 'fr' ? 'Masquer' : 'Hide'}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                      <span className="truncate">
+                        {language === 'ar' ? 'إظهار' : language === 'fr' ? 'Afficher' : 'Show'}
+                      </span>
+                    </>
+                  )}
+                </button>
+                {onToggleTheme && (
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                    className="btn-secondary w-full min-h-[42px] px-2.5 text-xs"
+                  >
+                    {theme === 'dark' ? (
+                      <>
+                        <Sun className="w-3.5 h-3.5 text-[#DFC48F] shrink-0" />
+                        <span className="truncate">
+                          {language === 'ar' ? 'فاتح' : language === 'fr' ? 'Clair' : 'Light'}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">
+                          {language === 'ar' ? 'داكن' : language === 'fr' ? 'Sombre' : 'Dark'}
+                        </span>
+                      </>
+                    )}
+                  </button>
                 )}
-              </button>
+              </div>
             </div>
           </div>
         </div>
@@ -358,38 +455,69 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Sticky Top Header */}
+        {/* Sticky Top Header (Minimalist native bar on phone, full command bar on laptop) */}
         <header
-          className={`sticky top-0 z-30 h-14 lg:h-16 px-4 sm:px-6 lg:px-10 border-b transition-colors duration-200 flex items-center justify-between gap-3 ${
+          className={`sticky top-0 z-30 h-[52px] lg:h-16 px-4 sm:px-6 lg:px-10 border-b transition-all duration-300 ease-[var(--ease-out-expo)] flex items-center justify-between gap-3 ${
             isScrolled
-              ? 'border-[var(--border-strong)] bg-[var(--surface)]/92 backdrop-blur-md'
-              : 'border-[var(--border)] bg-[var(--background)]/88 backdrop-blur-sm'
+              ? 'border-[var(--border-strong)] bg-[var(--surface)]/85 backdrop-blur-xl shadow-[0_6px_24px_-16px_rgba(0,0,0,0.28)]'
+              : 'border-transparent lg:border-[var(--border)] bg-[var(--background)]/82 backdrop-blur-md'
           }`}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t(language, 'openMenu')}
-              className="lg:hidden p-2 -ms-2 rounded-[var(--radius-sm)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] min-w-[40px] min-h-[40px] flex items-center justify-center"
+              className="lg:hidden p-2 -ms-2 rounded-xl text-[var(--text-primary)] hover:bg-[var(--surface-hover)] active:scale-95 transition-transform min-w-[44px] min-h-[44px] flex items-center justify-center"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-baseline gap-3 min-w-0">
-              <h1 className="text-[15px] sm:text-base font-semibold tracking-tight text-[var(--text-primary)] truncate">
+              <h1 className="text-[16px] sm:text-base font-semibold tracking-tight text-[var(--text-primary)] truncate">
                 {t(language, activeItem.labelKey)}
               </h1>
               <span
-                className="hidden sm:inline-block w-px h-3 bg-[var(--border-strong)] self-center"
+                className="hidden lg:inline-block w-px h-3 bg-[var(--border-strong)] self-center"
                 aria-hidden="true"
               />
-              <span className="hidden sm:inline text-xs text-[var(--text-muted)] whitespace-nowrap font-mono-num">
+              <span className="hidden lg:inline text-xs text-[var(--text-muted)] whitespace-nowrap font-mono-num">
                 {todayFormatted}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Mobile Right Utility Icons (clean native feel) */}
+          <div className="flex lg:hidden items-center gap-1 shrink-0">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                aria-label={
+                  language === 'ar' ? 'بحث سريع' : language === 'fr' ? 'Recherche' : 'Quick find'
+                }
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all"
+              >
+                <Search className="w-[18px] h-[18px]" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onToggleBalances}
+              aria-label={
+                showBalances ? t(language, 'hideBalances') : t(language, 'showBalances')
+              }
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all"
+            >
+              {showBalances ? (
+                <EyeOff className="w-[18px] h-[18px]" />
+              ) : (
+                <Eye className="w-[18px] h-[18px] text-[var(--accent)]" />
+              )}
+            </button>
+          </div>
+
+          {/* Laptop Right Action Bar */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <div
               className="segmented-track"
               role="group"
@@ -417,7 +545,8 @@ export function AppShell({
                   ? t(language, 'hideBalances')
                   : t(language, 'showBalances')
               }
-              className="hidden sm:inline-flex btn-secondary py-1.5 px-3 text-xs"
+              title={`${showBalances ? t(language, 'hideBalances') : t(language, 'showBalances')} (B)`}
+              className="inline-flex btn-secondary py-1.5 px-3 text-xs"
             >
               {showBalances ? (
                 <>
@@ -435,31 +564,29 @@ export function AppShell({
             <button
               type="button"
               onClick={onOpenAddTransaction}
-              className="btn-primary px-3 sm:px-3.5 py-2 text-xs sm:text-[13px]"
+              title={`${t(language, 'addTransaction')} (N)`}
+              className="btn-primary px-3.5 py-2 text-[13px]"
             >
               <Plus className="w-4 h-4 shrink-0" />
-              <span className="hidden sm:inline">
-                {t(language, 'addTransaction')}
-              </span>
-              <span className="sm:hidden">{t(language, 'addShort')}</span>
+              <span>{t(language, 'addTransaction')}</span>
             </button>
           </div>
         </header>
 
         {/* Main Workspace */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-10 py-6 sm:py-7 lg:py-9 pb-24 lg:pb-12 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 lg:py-8 pb-24 lg:pb-12 max-w-[1440px] w-full mx-auto">
           <div key={activeSection} className="animate-view-enter">
             {children}
           </div>
         </main>
 
-        {/* Mobile Bottom Navigation */}
+        {/* Floating Native Glass Mobile Dock */}
         <nav
           aria-label="Mobile bottom navigation"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md px-1.5 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))]"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 pointer-events-none px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         >
-          <div className="grid grid-cols-5 gap-0.5">
-            {MOBILE_TAB_ITEMS.map((item) => {
+          <div className="pointer-events-auto mobile-floating-dock backdrop-blur-xl rounded-2xl px-1.5 h-[58px] grid grid-cols-5 items-center gap-0.5 max-w-md mx-auto">
+            {MOBILE_DOCK_LEFT.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
               return (
@@ -468,20 +595,49 @@ export function AppShell({
                   type="button"
                   onClick={() => handleNavClick(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-[var(--radius-sm)] text-[10px] font-medium transition-colors min-h-[48px] min-w-0 ${
+                  className={`relative flex flex-col items-center justify-center gap-0.5 h-[48px] rounded-xl text-[10px] font-medium transition-all active:scale-95 min-w-0 ${
                     isActive
-                      ? 'text-[var(--accent)] font-semibold'
+                      ? 'text-[var(--accent)] font-semibold bg-[var(--accent-soft)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 inset-x-3 h-[2px] rounded-full bg-[var(--accent)]"
-                    />
-                  )}
                   <Icon className="w-[18px] h-[18px] shrink-0" />
-                  <span className="truncate max-w-full">
+                  <span className="truncate max-w-full px-0.5">
+                    {t(language, item.shortLabelKey ?? item.labelKey)}
+                  </span>
+                </button>
+              );
+            })}
+
+            {/* Center Raised Quick-Add Action */}
+            <div className="flex items-center justify-center">
+              <button
+                type="button"
+                onClick={onOpenAddTransaction}
+                aria-label={t(language, 'addTransaction')}
+                className="w-12 h-11 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-end)] text-[var(--accent-ink)] shadow-[var(--cta-shadow)] flex items-center justify-center active:scale-90 transition-transform"
+              >
+                <Plus className="w-5 h-5 stroke-[2.4]" />
+              </button>
+            </div>
+
+            {MOBILE_DOCK_RIGHT.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavClick(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative flex flex-col items-center justify-center gap-0.5 h-[48px] rounded-xl text-[10px] font-medium transition-all active:scale-95 min-w-0 ${
+                    isActive
+                      ? 'text-[var(--accent)] font-semibold bg-[var(--accent-soft)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px] shrink-0" />
+                  <span className="truncate max-w-full px-0.5">
                     {t(language, item.shortLabelKey ?? item.labelKey)}
                   </span>
                 </button>

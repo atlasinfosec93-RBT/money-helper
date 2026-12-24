@@ -97,8 +97,8 @@ export function RoundDonutChart({
             {centerLabel}
           </span>
           <span
-            dir={lang === 'ar' ? 'auto' : 'ltr'}
-            className="mt-0.5 text-xs sm:text-[13px] font-semibold font-mono-num text-[var(--text-primary)] leading-tight"
+            dir="ltr"
+            className="mt-0.5 text-xs sm:text-[13px] font-semibold font-mono-num text-[var(--text-primary)] leading-tight whitespace-nowrap"
           >
             {centerValue}
           </span>
@@ -114,31 +114,78 @@ export function RoundDonutChart({
                 : total > 0
                   ? Math.round((slice.value / total) * 1000) / 10
                   : 0;
+            if (layout === 'stacked') {
+              return (
+                <li
+                  key={slice.name}
+                  className="flex items-center justify-between gap-3 py-2 text-xs min-w-0"
+                >
+                  <span className="flex items-center gap-2 min-w-0 flex-1">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: slice.color }}
+                    />
+                    <span className="text-[var(--text-secondary)] truncate" title={slice.name}>
+                      {slice.name}
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-num whitespace-nowrap shrink-0 tabular-nums">
+                    <span
+                      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+                      className="text-[var(--text-primary)]"
+                    >
+                      {formatDZD(slice.value, {
+                        masked: !showBalances,
+                        style: currencyStyle,
+                        lang,
+                      })}
+                    </span>
+                    <span className="text-[var(--text-muted)]">·</span>
+                    <span dir="ltr" className="text-[var(--text-muted)]">
+                      {pct}%
+                    </span>
+                  </span>
+                </li>
+              );
+            }
+
             return (
               <li
                 key={slice.name}
-                className="flex items-center justify-between gap-2.5 py-2 text-xs"
+                className="py-1.5 text-xs min-w-0"
               >
-                <span className="flex items-center gap-2 min-w-0">
-                  <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: slice.color }}
-                  />
-                  <span className="text-[var(--text-secondary)] leading-snug">
-                    {slice.name}
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <span className="flex items-center gap-2 min-w-0 flex-1">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: slice.color }}
+                    />
+                    <span
+                      className="text-[var(--text-secondary)] leading-snug"
+                      title={slice.name}
+                    >
+                      {slice.name}
+                    </span>
                   </span>
-                </span>
-                <span
-                  dir={lang === 'ar' ? 'auto' : 'ltr'}
-                  className="text-[11px] font-mono-num text-[var(--text-primary)] whitespace-nowrap shrink-0"
-                >
-                  {formatDZD(slice.value, {
-                    masked: !showBalances,
-                    style: currencyStyle,
-                    lang,
-                  })}
-                  <span className="text-[var(--text-muted)]"> · {pct}%</span>
-                </span>
+                  <span
+                    dir="ltr"
+                    className="text-[11px] font-mono-num font-medium text-[var(--text-primary)] whitespace-nowrap shrink-0 tabular-nums"
+                  >
+                    {pct}%
+                  </span>
+                </div>
+                <div className="ps-4 mt-0.5 text-[11px] font-mono-num text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                  <span
+                    dir={lang === 'ar' ? 'rtl' : 'ltr'}
+                    className="whitespace-nowrap inline-block"
+                  >
+                    {formatDZD(slice.value, {
+                      masked: !showBalances,
+                      style: currencyStyle,
+                      lang,
+                    })}
+                  </span>
+                </div>
               </li>
             );
           })}

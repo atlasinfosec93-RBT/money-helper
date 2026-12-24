@@ -205,42 +205,43 @@ export function GoalsView({
 
       {/* Hairline-Divided Goals Summary Strip */}
       <section className="surface-panel overflow-hidden stagger-1">
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 border-[var(--border)]">
-          <div className="p-5 sm:border-e border-[var(--border)]">
-            <span className="meta-label">{t(lang, 'totalSavedGoals')}</span>
+        <div className="grid grid-cols-2 sm:grid-cols-3 border-[var(--border)]">
+          <div className="col-span-2 sm:col-span-1 p-4 sm:p-5 border-b sm:border-b-0 sm:border-e border-[var(--border)]">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'totalSavedGoals')}</span>
             <p
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
-              className="mt-2.5 text-xl sm:text-2xl font-semibold font-mono-num text-[var(--positive)] tracking-tight rtl:text-start"
+              className="mt-2 sm:mt-2.5 text-xl sm:text-2xl font-semibold font-mono-num text-[var(--positive)] tracking-tight rtl:text-start whitespace-nowrap"
             >
               {fmt(summary.totalSaved)}
             </p>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-muted)]">
               {goals.length} {t(lang, 'activeGoalsWord')}
             </p>
           </div>
 
-          <div className="p-5 sm:border-e border-[var(--border)]">
-            <span className="meta-label">{t(lang, 'combinedTarget')}</span>
+          <div className="p-4 sm:p-5 border-e border-[var(--border)]">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'combinedTarget')}</span>
             <p
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
-              className="mt-2.5 text-xl sm:text-2xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-start"
+              className="mt-2 sm:mt-2.5 text-base sm:text-2xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-start whitespace-nowrap"
             >
               {fmt(summary.totalTarget)}
             </p>
-            <p className="mt-1 text-xs font-mono-num text-[var(--text-muted)]">
-              {t(lang, 'overallProgress')} {summary.overallPct}%
+            <p className="mt-1 text-[11px] sm:text-xs font-mono-num text-[var(--text-muted)] whitespace-nowrap">
+              <span className="hidden sm:inline">{t(lang, 'overallProgress')} </span>
+              <span>{summary.overallPct}%</span>
             </p>
           </div>
 
-          <div className="p-5">
-            <span className="meta-label">{t(lang, 'completedGoals')}</span>
+          <div className="p-4 sm:p-5">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'completedGoals')}</span>
             <p
               dir="ltr"
-              className="mt-2.5 text-xl sm:text-2xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-end"
+              className="mt-2 sm:mt-2.5 text-base sm:text-2xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-end whitespace-nowrap"
             >
               {summary.completed} / {goals.length}
             </p>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
               {t(lang, 'milestonesReached')}
             </p>
           </div>
@@ -296,6 +297,7 @@ export function GoalsView({
                           strokeLinecap="round"
                           strokeDasharray={ringCircumference}
                           strokeDashoffset={ringOffset}
+                          className="transition-[stroke-dashoffset] duration-700 ease-[var(--ease-out-expo)]"
                         />
                       </svg>
                       <span className="absolute text-[10px] font-mono-num font-semibold text-[var(--text-primary)]">
@@ -304,7 +306,10 @@ export function GoalsView({
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-semibold text-[var(--text-primary)] truncate">
+                      <h3
+                        className="text-[14px] font-semibold text-[var(--text-primary)] leading-snug line-clamp-2"
+                        title={goal.name}
+                      >
                         {goal.name}
                       </h3>
                       <p className="text-xs text-[var(--text-muted)] mt-0.5 font-mono-num">
@@ -351,7 +356,7 @@ export function GoalsView({
 
                   <div className="h-[3px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-end)] animate-progress-fill transition-transform duration-500"
                       style={{ width: `${percentage}%` }}
                     />
                   </div>

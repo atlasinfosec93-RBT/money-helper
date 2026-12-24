@@ -15,6 +15,7 @@ import {
 } from '../../utils/formatters';
 import { t, translateCategory } from '../../utils/i18n';
 import { ConfirmDialog, EmptyState, Modal } from '../ui/Primitives';
+import { CategoryIcon } from '../ui/CategoryIcon';
 import { AlgerianPayAllocator } from '../budgets/AlgerianPayAllocator';
 
 interface BudgetsViewProps {
@@ -177,16 +178,16 @@ export function BudgetsView({
 
       {/* Unified Hairline Budget Summary Strip */}
       <section className="surface-panel overflow-hidden stagger-1">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 border-[var(--border)]">
-          <div className="p-5 sm:border-e border-[var(--border)]">
-            <span className="meta-label">{t(lang, 'totalBudgeted')}</span>
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-[var(--border)]">
+          <div className="p-4 sm:p-5 border-b border-e lg:border-b-0 border-[var(--border)]">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'totalBudgeted')}</span>
             <p
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
-              className="mt-2.5 text-xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-start"
+              className="mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-start whitespace-nowrap"
             >
               {fmt(totals.totalLimit)}
             </p>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
               {statuses.length}{' '}
               {statuses.length === 1
                 ? t(lang, 'categoryWord')
@@ -194,24 +195,24 @@ export function BudgetsView({
             </p>
           </div>
 
-          <div className="p-5 lg:border-e border-[var(--border)]">
-            <span className="meta-label">{t(lang, 'spentAgainst')}</span>
+          <div className="p-4 sm:p-5 border-b lg:border-b-0 lg:border-e border-[var(--border)]">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'spentAgainst')}</span>
             <p
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
-              className="mt-2.5 text-xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-start"
+              className="mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight rtl:text-start whitespace-nowrap"
             >
               {fmt(totals.totalSpent)}
             </p>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
               {t(lang, 'trackedIn')} {formatMonthLabel(selectedMonth, lang)}
             </p>
           </div>
 
-          <div className="p-5 sm:border-t lg:border-t-0 sm:border-e border-[var(--border)]">
-            <span className="meta-label">{t(lang, 'remainingAllowance')}</span>
+          <div className="p-4 sm:p-5 border-e border-[var(--border)]">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'remainingAllowance')}</span>
             <p
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
-              className={`mt-2.5 text-xl font-semibold font-mono-num tracking-tight rtl:text-start ${
+              className={`mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num tracking-tight rtl:text-start whitespace-nowrap ${
                 totals.remaining >= 0
                   ? 'text-[var(--positive)]'
                   : 'text-[var(--danger)]'
@@ -219,17 +220,17 @@ export function BudgetsView({
             >
               {fmt(totals.remaining)}
             </p>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
               {totals.remaining >= 0
                 ? t(lang, 'availableHeadroom')
                 : t(lang, 'overCombinedCaps')}
             </p>
           </div>
 
-          <div className="p-5 sm:border-t lg:border-t-0">
-            <span className="meta-label">{t(lang, 'exceededBudgets')}</span>
+          <div className="p-4 sm:p-5">
+            <span className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'exceededBudgets')}</span>
             <p
-              className={`mt-2.5 text-xl font-semibold font-mono-num tracking-tight ${
+              className={`mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num tracking-tight whitespace-nowrap ${
                 totals.exceededCount > 0
                   ? 'text-[var(--danger)]'
                   : 'text-[var(--text-primary)]'
@@ -237,7 +238,7 @@ export function BudgetsView({
             >
               {totals.exceededCount}
             </p>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
               {totals.exceededCount === 0
                 ? t(lang, 'allWithinLimit')
                 : t(lang, 'requiresAttention')}
@@ -273,7 +274,7 @@ export function BudgetsView({
                 ? 'bg-[var(--danger)]'
                 : s.state === 'warning'
                   ? 'bg-[var(--warning)]'
-                  : 'bg-[var(--accent)]';
+                  : 'bg-gradient-to-r from-[var(--accent)] to-[var(--accent-end)]';
             const stateText =
               s.state === 'exceeded'
                 ? t(lang, 'exceeded')
@@ -290,15 +291,22 @@ export function BudgetsView({
             return (
               <div key={s.budget.id} className="surface-panel p-5 space-y-4">
                 <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
-                      {catLabel}
-                    </h3>
-                    <p className={`text-xs font-medium mt-0.5 ${stateColor}`}>
-                      {stateText} · {s.utilization}% {t(lang, 'usedWord')}
-                    </p>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <CategoryIcon
+                      category={s.budget.category}
+                      type="expense"
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-[14px] font-semibold text-[var(--text-primary)] truncate">
+                        {catLabel}
+                      </h3>
+                      <p className={`text-xs font-medium mt-0.5 ${stateColor}`}>
+                        {stateText} · {s.utilization}% {t(lang, 'usedWord')}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-0.5">
+                  <div className="flex items-center gap-0.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => openEditModal(s.budget)}
@@ -319,9 +327,9 @@ export function BudgetsView({
                 </div>
 
                 <div className="space-y-2.5">
-                  <div className="h-[3px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
+                  <div className="h-[5px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${barColor}`}
+                      className={`h-full rounded-full animate-progress-fill transition-transform duration-500 ${barColor}`}
                       style={{ width: `${Math.min(100, s.utilization)}%` }}
                     />
                   </div>

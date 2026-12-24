@@ -170,13 +170,13 @@ export function AlgerianPayAllocator({
       {
         name: t(lang, 'lifestyleWord'),
         value: plan.lifestyleTotal,
-        color: isDark ? '#E0A238' : '#A36507',
+        color: isDark ? '#C9A96E' : '#A26B18',
         percentage: Math.round((plan.lifestyleTotal / total) * 1000) / 10,
       },
       {
         name: t(lang, 'savingsWord'),
         value: plan.recommendedSavings,
-        color: isDark ? '#2BB888' : '#0B7A5A',
+        color: isDark ? '#34D399' : '#066C52',
         percentage: Math.round((plan.recommendedSavings / total) * 1000) / 10,
       },
     ];
@@ -252,7 +252,7 @@ export function AlgerianPayAllocator({
             </div>
             {payError && <p className="mt-1.5 text-xs text-[var(--danger)]">{payError}</p>}
 
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <div className="mt-2.5 grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5">
               {PAY_PRESETS.map((amt) => {
                 const active = profile.monthlyPay === amt;
                 return (
@@ -260,7 +260,7 @@ export function AlgerianPayAllocator({
                     key={amt}
                     type="button"
                     onClick={() => handlePresetClick(amt)}
-                    className={`px-2.5 py-1 text-[11px] font-mono-num font-medium rounded-[var(--radius-sm)] border transition-colors ${
+                    className={`px-2.5 py-2 sm:py-1 text-[11px] font-mono-num font-medium rounded-[var(--radius-sm)] border transition-colors ${
                       active
                         ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                         : 'border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { AppShell, type CloudUserSummary } from './components/layout/AppShell';
+import { CommandPalette } from './components/modals/CommandPalette';
 import {
   TransactionModal,
   type TransactionPreset,
@@ -86,6 +87,7 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
   const [txModalOpen, setTxModalOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [txPreset, setTxPreset] = useState<TransactionPreset | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -158,6 +160,49 @@ export default function App() {
     });
     return () => unsub();
   }, []);
+
+  // Global keyboard shortcuts (Cmd/Ctrl+K: Command Palette, N: New Transaction, B: Toggle Balance Privacy)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (!txModalOpen) {
+          setPaletteOpen((prev) => !prev);
+        }
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if (txModalOpen || paletteOpen) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"]')) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'n') {
+        e.preventDefault();
+        setEditingTx(null);
+        setTxPreset(null);
+        setTxModalOpen(true);
+      } else if (key === 'b') {
+        e.preventDefault();
+        setSettings((prev) => {
+          const next = { ...prev, showBalances: !prev.showBalances };
+          saveSettings(next);
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [txModalOpen, paletteOpen]);
 
   // Cloud Firestore Subscription (guarded strictly on authReady + verified user)
   useEffect(() => {
@@ -1199,7 +1244,14 @@ export default function App() {
         onToggleBalances={() =>
           updateSettings({ showBalances: !settings.showBalances })
         }
+        theme={settings.theme}
+        onToggleTheme={() =>
+          updateSettings({
+            theme: settings.theme === 'dark' ? 'light' : 'dark',
+          })
+        }
         onOpenAddTransaction={() => handleOpenAddTransaction()}
+        onOpenCommandPalette={() => setPaletteOpen(true)}
         hasDemoData={hasDemoData}
         showDemoBadge={settings.showDemoBadge}
         cloudUser={cloudUserSummary}
@@ -1319,6 +1371,25 @@ export default function App() {
         initialPreset={txPreset}
         language={settings.language}
         onSave={handleSaveTransaction}
+      />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        settings={settings}
+        transactions={transactions}
+        onNavigate={setActiveSection}
+        onOpenAddTransaction={() => handleOpenAddTransaction()}
+        onEditTransaction={handleOpenEditTransaction}
+        onToggleBalances={() =>
+          updateSettings({ showBalances: !settings.showBalances })
+        }
+        onToggleTheme={() =>
+          updateSettings({
+            theme: settings.theme === 'dark' ? 'light' : 'dark',
+          })
+        }
+        onChangeLanguage={(language) => updateSettings({ language })}
       />
 
       <ToastStack toasts={toasts} onDismiss={dismissToast} />

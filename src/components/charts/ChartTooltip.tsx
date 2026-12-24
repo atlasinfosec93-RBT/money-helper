@@ -31,7 +31,7 @@ export function ChartTooltip({
   if (!active || !payload || payload.length === 0) return null;
 
   return (
-    <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 shadow-[var(--shadow-md)] text-xs">
+    <div className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)]/92 backdrop-blur-lg px-3.5 py-2.5 shadow-[var(--shadow-md)] text-xs animate-backdrop-enter">
       {label && (
         <p className="font-semibold text-[var(--text-primary)] mb-1.5 pb-1 border-b border-[var(--border)]">
           {label}

@@ -47,23 +47,23 @@ const ANALYTICS_RANGES: { value: DateRangePreset; days: number }[] = [
 ];
 
 const CATEGORY_COLORS_LIGHT = [
-  '#0B7A5A',
-  '#335C81',
-  '#A36507',
+  '#066C52',
+  '#2B5B84',
+  '#A26B18',
   '#52606D',
-  '#8C4A5E',
-  '#2C7A7B',
+  '#8C485F',
+  '#267879',
   '#8A94A0',
 ];
 
 const CATEGORY_COLORS_DARK = [
-  '#2BB888',
-  '#6DA1CE',
-  '#E0A238',
-  '#848E9A',
-  '#C47D92',
-  '#5BB5B5',
-  '#4F5965',
+  '#34D399',
+  '#7EB0E0',
+  '#C9A96E',
+  '#8F9BAB',
+  '#C9829D',
+  '#5CC4BE',
+  '#525C68',
 ];
 
 export function AnalyticsView({
@@ -73,10 +73,10 @@ export function AnalyticsView({
 }: AnalyticsViewProps) {
   const lang = settings.language;
   const isDark = settings.theme === 'dark';
-  const accentHex = isDark ? '#2BB888' : '#0B7A5A';
-  const dangerHex = isDark ? '#E26565' : '#B43838';
-  const infoHex = isDark ? '#6DA1CE' : '#335C81';
-  const slateHex = isDark ? '#4F5965' : '#8A94A0';
+  const accentHex = isDark ? '#34D399' : '#066C52';
+  const dangerHex = isDark ? '#E87070' : '#B23438';
+  const infoHex = isDark ? '#7EB0E0' : '#2B5B84';
+  const slateHex = isDark ? '#525C68' : '#8A94A0';
   const categoryColors = isDark ? CATEGORY_COLORS_DARK : CATEGORY_COLORS_LIGHT;
 
   const [range, setRange] = useState<DateRangePreset>('last_30_days');
@@ -372,9 +372,9 @@ export function AnalyticsView({
                   dataKey="income"
                   name={t(lang, 'incomeLabel')}
                   stroke={accentHex}
-                  strokeWidth={2}
-                  dot={{ r: 3, fill: accentHex }}
-                  activeDot={{ r: 5 }}
+                  strokeWidth={2.25}
+                  dot={{ r: 3, fill: accentHex, strokeWidth: 0 }}
+                  activeDot={{ r: 5, fill: accentHex, stroke: isDark ? '#0E1116' : '#FFFFFF', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
                 <Line
@@ -382,9 +382,9 @@ export function AnalyticsView({
                   dataKey="expenses"
                   name={t(lang, 'expensesLabel')}
                   stroke={dangerHex}
-                  strokeWidth={2}
-                  dot={{ r: 3, fill: dangerHex }}
-                  activeDot={{ r: 5 }}
+                  strokeWidth={2.25}
+                  dot={{ r: 3, fill: dangerHex, strokeWidth: 0 }}
+                  activeDot={{ r: 5, fill: dangerHex, stroke: isDark ? '#0E1116' : '#FFFFFF', strokeWidth: 2 }}
                   isAnimationActive={false}
                 />
               </LineChart>
@@ -459,12 +459,16 @@ export function AnalyticsView({
                   <YAxis
                     type="category"
                     dataKey="categoryLabel"
-                    width={148}
+                    width={162}
                     tick={{ fill: axisColor, fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
+                    cursor={{
+                      fill: isDark ? 'rgba(255,255,255,0.035)' : 'rgba(12,17,22,0.035)',
+                      radius: 6,
+                    }}
                     content={
                       <ChartTooltip
                         showBalances={settings.showBalances}
@@ -476,7 +480,8 @@ export function AnalyticsView({
                   <Bar
                     dataKey="amount"
                     name={t(lang, 'spentSeries')}
-                    radius={[0, 4, 4, 0]}
+                    radius={[0, 6, 6, 0]}
+                    maxBarSize={22}
                     isAnimationActive={false}
                   >
                     {localizedBarData.map((_, index) => (
@@ -564,6 +569,10 @@ export function AnalyticsView({
                   }
                 />
                 <Tooltip
+                  cursor={{
+                    fill: isDark ? 'rgba(255,255,255,0.035)' : 'rgba(12,17,22,0.035)',
+                    radius: 4,
+                  }}
                   content={
                     <ChartTooltip
                       showBalances={settings.showBalances}
@@ -576,7 +585,8 @@ export function AnalyticsView({
                   dataKey="expenses"
                   name={t(lang, 'dailySpendSeries')}
                   fill={infoHex}
-                  radius={[4, 4, 0, 0]}
+                  radius={[5, 5, 0, 0]}
+                  maxBarSize={14}
                   isAnimationActive={false}
                 />
               </BarChart>
@@ -596,7 +606,8 @@ export function AnalyticsView({
               <AreaChart data={monthlySeries} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="analyticsSaveGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={accentHex} stopOpacity={0.22} />
+                    <stop offset="0%" stopColor={accentHex} stopOpacity={isDark ? 0.30 : 0.24} />
+                    <stop offset="55%" stopColor={accentHex} stopOpacity={isDark ? 0.08 : 0.06} />
                     <stop offset="100%" stopColor={accentHex} stopOpacity={0} />
                   </linearGradient>
                 </defs>
@@ -635,7 +646,8 @@ export function AnalyticsView({
                   dataKey="savings"
                   name={t(lang, 'netSavings')}
                   stroke={accentHex}
-                  strokeWidth={2}
+                  strokeWidth={2.25}
+                  activeDot={{ r: 5, fill: accentHex, stroke: isDark ? '#0E1116' : '#FFFFFF', strokeWidth: 2 }}
                   fill="url(#analyticsSaveGrad)"
                   isAnimationActive={false}
                 />
@@ -679,7 +691,7 @@ export function AnalyticsView({
                     </div>
                     <div className="h-[3px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-300"
+                        className="h-full rounded-full animate-progress-fill transition-transform duration-500"
                         style={{
                           width: `${item.percentage}%`,
                           backgroundColor: categoryColors[idx % categoryColors.length],

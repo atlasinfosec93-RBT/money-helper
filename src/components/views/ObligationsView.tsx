@@ -6,8 +6,8 @@ import {
   Pencil,
   Plus,
   Trash2,
-  Wallet,
 } from 'lucide-react';
+import { CategoryIcon } from '../ui/CategoryIcon';
 import {
   EXPENSE_CATEGORIES,
   type AppSettings,
@@ -321,7 +321,7 @@ export function ObligationsView({
               {t(lang, 'billsSub')}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-4 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-5 self-start sm:self-auto">
             <div className="text-xs">
               <span className="text-[var(--text-muted)] me-2">
                 {t(lang, 'monthlyCommitmentTotal')}:
@@ -372,13 +372,20 @@ export function ObligationsView({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h3 className="text-[14px] font-semibold text-[var(--text-primary)] truncate">
-                          {bill.name}
-                        </h3>
-                        <p className="text-xs text-[var(--text-muted)] mt-0.5 truncate">
-                          {translateCategory(bill.category, lang)} · {cadenceLabel(bill.cadence)}
-                        </p>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <CategoryIcon
+                          category={bill.category}
+                          type="expense"
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <h3 className="text-[14px] font-semibold text-[var(--text-primary)] truncate">
+                            {bill.name}
+                          </h3>
+                          <p className="text-xs text-[var(--text-muted)] mt-0.5 truncate">
+                            {translateCategory(bill.category, lang)} · {cadenceLabel(bill.cadence)}
+                          </p>
+                        </div>
                       </div>
                       <span
                         className={`text-[11px] font-semibold whitespace-nowrap shrink-0 ${status.toneClass}`}
@@ -408,19 +415,24 @@ export function ObligationsView({
                             </bdi>{' '}
                             {t(lang, 'installmentsProgress')}
                           </span>
-                          <span className="font-mono-num">{instProgress}%</span>
+                          <bdi dir="ltr" className="font-mono-num">
+                            {instProgress}%
+                          </bdi>
                         </div>
                         <div className="h-[3px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
+                            className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-end)] animate-progress-fill transition-transform duration-500"
                             style={{ width: `${instProgress}%` }}
                           />
                         </div>
                       </div>
                     ) : (
-                      <p className="mt-3 text-xs text-[var(--text-muted)]">
-                        {t(lang, 'continuousBill')}
-                      </p>
+                      <div className="mt-4 space-y-2">
+                        <p className="text-xs text-[var(--text-muted)]">
+                          {t(lang, 'continuousBill')}
+                        </p>
+                        <div className="h-[3px] w-full rounded-full bg-[var(--surface-elevated)]/60 overflow-hidden" />
+                      </div>
                     )}
 
                     {bill.lastPaidDate && (
@@ -496,36 +508,33 @@ export function ObligationsView({
 
         {/* Hairline-Divided Slef Balance Reconciliation Strip */}
         <div className="surface-panel overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 border-[var(--border)]">
-            <div className="p-5 sm:border-e border-[var(--border)]">
-              <p className="meta-label">{t(lang, 'ledgerBalanceWord')}</p>
-              <p className="mt-2.5 text-xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-[var(--border)]">
+            <div className="p-4 sm:p-5 border-b lg:border-b-0 border-e border-[var(--border)]">
+              <p className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'ledgerBalanceWord')}</p>
+              <p className="mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num text-[var(--text-primary)] tracking-tight whitespace-nowrap">
                 <bdi dir={lang === 'ar' ? 'rtl' : 'ltr'}>{fmt(ledgerBalance)}</bdi>
               </p>
             </div>
-            <div className="p-5 lg:border-e border-[var(--border)]">
-              <p className="meta-label">{t(lang, 'totalOwedToYou')}</p>
-              <p className="mt-2.5 text-xl font-semibold font-mono-num text-[var(--positive)] tracking-tight">
+            <div className="p-4 sm:p-5 border-b lg:border-b-0 lg:border-e border-[var(--border)]">
+              <p className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'totalOwedToYou')}</p>
+              <p className="mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num text-[var(--positive)] tracking-tight whitespace-nowrap">
                 <bdi dir={lang === 'ar' ? 'rtl' : 'ltr'}>{fmt(slefSummary.totalLentOpen)}</bdi>
               </p>
             </div>
-            <div className="p-5 sm:border-t lg:border-t-0 sm:border-e border-[var(--border)]">
-              <p className="meta-label">{t(lang, 'totalYouOwe')}</p>
-              <p className="mt-2.5 text-xl font-semibold font-mono-num text-[var(--warning)] tracking-tight">
+            <div className="p-4 sm:p-5 border-e border-[var(--border)]">
+              <p className="meta-label text-[10px] sm:text-[11px]">{t(lang, 'totalYouOwe')}</p>
+              <p className="mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num text-[var(--warning)] tracking-tight whitespace-nowrap">
                 <bdi dir={lang === 'ar' ? 'rtl' : 'ltr'}>{fmt(slefSummary.totalBorrowedOpen)}</bdi>
               </p>
             </div>
-            <div className="p-5 sm:border-t lg:border-t-0 bg-[var(--accent-soft)]">
-              <div className="flex items-center justify-between gap-2">
-                <p className="meta-label text-[var(--accent)]">
-                  {t(lang, 'realAvailableBalance')}
-                </p>
-                <Wallet className="w-4 h-4 text-[var(--accent)] shrink-0" />
-              </div>
-              <p className="mt-2.5 text-xl font-semibold font-mono-num text-[var(--accent)] tracking-tight">
+            <div className="p-4 sm:p-5 bg-[var(--accent-soft)]">
+              <p className="meta-label text-[10px] sm:text-[11px] text-[var(--accent)]">
+                {t(lang, 'realAvailableBalance')}
+              </p>
+              <p className="mt-2 sm:mt-2.5 text-base sm:text-xl font-semibold font-mono-num text-[var(--accent)] tracking-tight whitespace-nowrap">
                 <bdi dir={lang === 'ar' ? 'rtl' : 'ltr'}>{fmt(slefSummary.realAvailableBalance)}</bdi>
               </p>
-              <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+              <p className="mt-1 text-[10px] sm:text-[11px] text-[var(--text-secondary)]">
                 {t(lang, 'afterSlefObligations')}
               </p>
             </div>
@@ -632,16 +641,16 @@ export function ObligationsView({
                       </div>
                     </div>
 
-                    {rec.paidAmount > 0 && (
-                      <div className="mt-3.5 h-[3px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${
-                            isLent ? 'bg-[var(--positive)]' : 'bg-[var(--warning)]'
-                          }`}
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    )}
+                    <div className="mt-4 h-[3px] w-full rounded-full bg-[var(--surface-elevated)] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full animate-progress-fill transition-transform duration-500 ${
+                          isLent
+                            ? 'bg-gradient-to-r from-[var(--positive)] to-[var(--accent-end)]'
+                            : 'bg-[var(--warning)]'
+                        }`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
 
                     {rec.note && (
                       <p className="mt-3 text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">
